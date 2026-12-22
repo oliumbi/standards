@@ -23,4 +23,4 @@ Public contracts, health/metrics endpoints, versioning/deprecation policy, cross
 
 ## Documentation
 
-Links to architecture/decisions/work registers and related repos.
+Link to `documentation/README.md` (decisions, design, features, operations) and related repos.

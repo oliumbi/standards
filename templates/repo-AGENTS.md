@@ -14,5 +14,5 @@ What this repo owns; what belongs in another repo.
 - Schema/DB/domain/template/session ownership per workspace rules (where applicable).
 - Release tags use `vMAJOR.MINOR.PATCH`, never date tags.
 - Verification commands: <exact commands>.
-- Record decisions/work/follow-ups in the owning docs; no TODO/FIXME markers.
+- Keep `documentation/` current (decisions, design, features, operations/contracts); record decisions/work/follow-ups there; no TODO/FIXME markers.
 - Stop and propose when a contract/security/auth decision is unresolved.

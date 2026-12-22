@@ -11,7 +11,7 @@
 
 ## Rules
 
-- Read the workspace map and owning repo docs before editing; one work package per branch/worktree.
+- Every repo has `README.md`, `AGENTS.md` and a `documentation/` folder (decisions, design, features, operations/contracts); docs move with behaviour and decisions/work/follow-ups are recorded there.
 - Do not edit another package’s files or uncommitted user changes; do not run destructive git/DB commands.
 - No secrets in code/docs/logs; no production data in dev.
 - `platform` owns database/schema/migrations/domain validation/templates/sessions; `web` owns visual/flow state, SSR, UI/validation/error translations, minimal caching and degraded UI.
