@@ -37,8 +37,8 @@ Platform API/health/docs: <http://localhost:8080>, Studio: 8000, public sites:
 
 ## Minimal conventions
 
-- Every repo has a nearby `README.md` (purpose, setup, commands, configuration, health/contracts) and `AGENTS.md` (rules, map, verification).
-- Every project keeps a `documentation/` folder recording decisions, design, features and operations/contracts (indexed by `documentation/README.md`).
+- Every repo has a nearby `README.md` (purpose, setup, commands, configuration, health/contracts), `AGENTS.md` (rules, map, verification) and a `documentation/` folder recording decisions, design, features, operations/contracts and assumptions (indexed by `documentation/README.md`).
+- Verification commands in `AGENTS.md`/`README.md` are exact; `standards/verification.md` lists the workspace baseline.
 - Decisions are recorded in the owning repo; cross-project directions have one global index (location open; likely here).
 - Actionable work and structural debt live in work registers (`open-work`, `tech-debt`) or the repo's equivalent; no TODO/FIXME markers.
 - Contracts are explicit and versioned: API/OpenAPI, error/validation codes, templates, image/env contract, asset URLs, design tokens when exported.
@@ -52,6 +52,7 @@ Platform API/health/docs: <http://localhost:8080>, Studio: 8000, public sites:
 
 - [AGENTS.md](AGENTS.md) — workspace/agent rules.
 - [verification.md](verification.md) — per-repo verification and contract checks.
+- [documentation/README.md](documentation/README.md) — standards repo docs.
 - [templates/repo-README.md](templates/repo-README.md) — minimal repo README.
 - [templates/repo-AGENTS.md](templates/repo-AGENTS.md) — minimal repo agent guide.
 - [templates/repo-documentation-README.md](templates/repo-documentation-README.md) — minimal `documentation/` index.
