@@ -21,6 +21,20 @@ Lightweight conventions and templates for OliUmbi projects. Guidelines first; to
 - `infrastructure` — hosts, deployment, Caddy, monitoring, backups, secrets, environment manifest.
 - `study`, `cv`, `mobile` — independent products consuming guidance (and platform API only when needed).
 
+## Local workspace
+
+The sibling repos `platform`, `web`, `infrastructure` and `standards` form the
+workspace. One-command local stack:
+
+```sh
+cp infrastructure/.env.local.example infrastructure/.env.local
+docker compose -f infrastructure/compose.local.yaml --env-file infrastructure/.env.local up -d --build
+```
+
+Platform API/health/docs: <http://localhost:8080>, Studio: 8000, public sites:
+8001–8004, Mailpit UI: 8025. Each repo keeps its own README, `AGENTS.md`,
+`documentation/` folder and verification commands.
+
 ## Minimal conventions
 
 - Every repo has a nearby `README.md` (purpose, setup, commands, configuration, health/contracts) and `AGENTS.md` (rules, map, verification).

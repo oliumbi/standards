@@ -4,9 +4,9 @@ Each repo documents exact commands; CI runs the same gates. A change is done whe
 
 | Repo/change | Baseline checks |
 | --- | --- |
-| `web` | style/lint, typecheck/generate, unit tests, contract validation, build; E2E/contract checks as agreed |
-| `platform` | Maven tests, Spring Modulith module verification, integration tests on fresh PostgreSQL/Flyway from zero, OpenAPI/client contract tests, migration checks |
-| `infrastructure` | Quadlet generation, Ansible syntax, Caddy/monitoring config validation, compose config; deploy rehearsal/rollback checks |
+| `web` | `pnpm check`; `pnpm typecheck` (runs `pnpm generate` + workspace/test type checks); `pnpm test`; `pnpm build`; generated client freshness (`pnpm --filter @oliumbi/platform-client generate` then clean diff); contract/E2E checks as agreed |
+| `platform` | `.\mvnw.cmd test` (compile, Checkstyle, Spring Modulith verification, integration tests on fresh PostgreSQL/Flyway from zero); set `PLATFORM_TEST_JDBC_URL`/`PLATFORM_TEST_DATABASE_USER`/`PLATFORM_TEST_DATABASE_PASSWORD`; CI uses PostgreSQL 18 and fails if integration suites skip; OpenAPI check-in/client contract checks |
+| `infrastructure` | `docker compose -f compose.local.yaml --env-file .env.local config`; later Quadlet generation, Ansible syntax, Caddy/monitoring config validation, deploy rehearsal/rollback checks |
 | `design` | docs/link checks, token/reference checks as defined when exports exist |
 | `standards` | link/format checks; templates remain minimal |
 
