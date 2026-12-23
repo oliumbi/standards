@@ -4,10 +4,10 @@ Portfolio-level findings and owner decisions for the handbook/project map. Repo-
 
 ## Decisions and alignment
 
-- [ ] **Design publishing/versioning**: tokens/fonts/identity are copied or inlined into `web`, `study` and `cv` with no tags or export artifact; `study` and `cv` now have passing local parity checks against design v0.19, while `web` inlines copies with no parity check. Decide on versioned artifacts and consumer parity checks.
+- [ ] **Design publishing/versioning** (decided 2026-12-23: tagged releases + exported artifact): implement design `vX.Y.Z` tags and tokens/fonts/identity export artifact; make `web`/`study`/`cv` consume/pin version/checksum and run parity checks (`study`/`cv` local parity already passing; `web` inline token parity still missing).
 - [ ] **Canonical ADR/decision home**: accepted ADRs and the migration plan still live in `apps/assessment/`; `platform`, `web` and `infrastructure` link there via `../apps/...`. Copy/move canonical decisions and the global index to owning repos/`standards` before `apps` is archived; do not edit `apps` just for this during alignment.
 - [ ] **Governance/status truth**: `apps/assessment` and the migration plan headers still describe `web`/`infrastructure` as placeholders and phase gates lag implementation; update them only when `apps` is next touched, or capture the decisions here in the meantime.
-- [ ] **Technical owner decisions still open** (tracked in repo registers): platform DB runtime/migration roles and RLS, rate limiting/edge security and actuator exposure, monitoring/logging baseline, boundary validation guarantee, test environment, image-build/browser-E2E/breaking-change/release-pairing workspace tooling in `infrastructure`, licensing follow-through and remaining per-repo findings.
+- [ ] **Implement accepted technical directions** (decisions recorded in `decisions.md`; repo-local tasks in each repo's registers): DB migrator/runtime role split is implemented locally in compose; remaining: production role provisioning verification, rate limiting/edge + platform limits and rate-limit error UX, observability/structured logs/alerts, runtime response validation across all web sites/Studio, compose-backed default verification script, image-build/browser-E2E/breaking-change/release-pairing workspace tooling in `infrastructure`, licensing follow-through and repo findings.
 - [ ] **`standards` role/name**: keep `standards` for now; revisit later whether it should be renamed or split as the portfolio map grows.
 
 ## Portfolio map upkeep
