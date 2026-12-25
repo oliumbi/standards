@@ -25,9 +25,14 @@ This is the portfolio-level delivery cadence for `platform`, `web` and
   explicitly approved changes land.
 - Cutover blockers are live SMTP/Mailpit worker verification and public
   form/upload/CSRF browser checks, plus the infrastructure/restore/role gates
-  in `infrastructure/documentation/runbooks/cutover.md`. Template
-  registry/preview, notification templates, campaign parity, validation parity,
-  field-error mapping and audit labels are accepted post-cutover debt.
+  in `infrastructure/documentation/runbooks/cutover.md`. Local browser/Mailpit
+  worker delivery, public forms, Studio upload and CSRF 403 checks now pass
+  (`infrastructure/scripts/browser-smoke.mjs`); production extraction and release
+  manifests/publish workflows are in place. Test-server rehearsal with
+  DNS-01/TLS, restored backup, real SMTP provider, fresh backup and the exact
+  window remain host execution gates. Template registry/preview, notification
+  templates, campaign parity, validation parity, field-error mapping and audit
+  labels are accepted post-cutover debt.
 - Cutover is rehearsed on the test server and finally deployed on the same
   production host during a short maintenance/write-freeze window.
 - Every change still passes the relevant repo gates; shared/runtime changes use
@@ -51,8 +56,11 @@ This is the portfolio-level delivery cadence for `platform`, `web` and
      `.\mvnw.cmd clean test` in `platform`; use
      `infrastructure/scripts/verify.mjs` (fast while iterating, full before
      deployment/shared changes);
-  5. pair releases with immutable `vMAJOR.MINOR.PATCH` tags and update the
-     environment manifest/rollback target when deploying.
+  5. publish immutable `vMAJOR.MINOR.PATCH` tags for every changed image
+     (platform/web/infrastructure publish workflows build after CI), update
+     `infrastructure/environments/<env>.json`, run
+     `node infrastructure/scripts/release.mjs check`, then deploy with Ansible
+     (previous manifest recorded for rollback).
 - Breaking API changes need an explicit versioning/migration decision (for
   example a new `/api/v2` or coordinated deprecation window); do not silently
   break consumers.
