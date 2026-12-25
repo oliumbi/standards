@@ -10,6 +10,7 @@
 - `apps` — live production monolith until split cutover, then archive; do not edit it during portfolio alignment.
 - `study` (renamed from `fhnw`; site identity rename pending) — independent personal study tool.
 - `cv` — private/local-only personal CV tool.
+- `brawl` — private/all-rights, local-only couch brawl prototype (Godot 4.8 + GDScript, 2–3 players on one screen); independent side quest with no platform/infrastructure dependency.
 
 All are OliUmbi portfolio projects, but they are not all connected to each other. Only add `platform`/`infrastructure` dependencies where a real runtime or deployment need exists.
 
@@ -25,7 +26,7 @@ All are OliUmbi portfolio projects, but they are not all connected to each other
 - Platform error messages are English/developer-facing; web translates stable error codes; templates are versioned and platform-owned.
 - Version contracts explicitly: breaking API changes need a new version; compatible additions/error-code fallback rules follow the contract. Cross-repo bootstrap, contract parity checks, browser E2E and release pairing live in `infrastructure`.
 - Release tags use `vMAJOR.MINOR.PATCH`, never date tags.
-- Licensing: MIT for `platform`, `web`, `infrastructure`, `standards`, `design` with third-party/font notices; `study` and `cv` remain private/all-rights with content exceptions.
+- Licensing: MIT for `platform`, `web`, `infrastructure`, `standards`, `design` with third-party/font notices; `study`, `cv` and `brawl` remain private/all-rights with content exceptions.
 - Verification commands are exact per repo; report failures; never hide skipped suites.
 - Update docs/ADRs/work registers in the same change; record follow-ups instead of TODO markers.
 - If a contract/security/auth decision is unresolved, stop and return a proposal.
