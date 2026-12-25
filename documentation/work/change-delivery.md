@@ -21,8 +21,15 @@ This is the portfolio-level delivery cadence for `platform`, `web` and
 
 ## Now through cutover
 
-- Freeze new feature scope; only cutover blockers and explicitly approved
-  changes land.
+- Decided 2026-12-25: freeze new feature scope; only cutover blockers and
+  explicitly approved changes land.
+- Cutover blockers are live SMTP/Mailpit worker verification and public
+  form/upload/CSRF browser checks, plus the infrastructure/restore/role gates
+  in `infrastructure/documentation/runbooks/cutover.md`. Template
+  registry/preview, notification templates, campaign parity, validation parity,
+  field-error mapping and audit labels are accepted post-cutover debt.
+- Cutover is rehearsed on the test server and finally deployed on the same
+  production host during a short maintenance/write-freeze window.
 - Every change still passes the relevant repo gates; shared/runtime changes use
   the compose-backed workspace verification before handoff.
 - Keep `apps` untouched as the live rollback target.
@@ -31,7 +38,8 @@ This is the portfolio-level delivery cadence for `platform`, `web` and
 
 ## After cutover
 
-- Resume normal small feature releases after the cutover observation window.
+- Resume normal small feature releases after a short cutover stabilization
+  window (decided 2026-12-25).
 - Use one small change/work package at a time, with the owning repo updating
   docs and tests together.
 - For a platform-affecting feature:
